@@ -9,7 +9,7 @@ COPY requirements.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir -r /tmp/requirements.txt
 
 # Copy custom addons
-COPY addons/ /mnt/extra-addons/
+COPY custom-addons/ /mnt/extra-addons/
 
 # Set ownership for odoo user
 RUN chown -R odoo:odoo /mnt/extra-addons
