@@ -5,8 +5,8 @@ FROM odoo:19.0
 USER root
 
 # Install Python dependencies
-COPY requirements.txt /tmp/requirements.txt
-RUN pip install --no-cache-dir -r /tmp/requirements.txt
+# COPY requirements.txt /tmp/requirements.txt
+# RUN pip install --no-cache-dir -r /tmp/requirements.txt
 
 # Copy custom addons
 COPY custom-addons/ /mnt/extra-addons/
