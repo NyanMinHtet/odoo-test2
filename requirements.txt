@@ -1,0 +1,4 @@
+# Extra Python dependencies for the custom addons.
+XlsxWriter>=3.1
+Pillow
+openpyxl
