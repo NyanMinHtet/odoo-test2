@@ -1,25 +1,22 @@
-# syntax=docker/dockerfile:1
-ARG ODOO_TAG=19.0
-FROM odoo:${ODOO_TAG}
+# Odoo Docker image based on Odoo 17.0
+FROM odoo:19.0
 
+# Run as root during build, switch to odoo user at runtime
 USER root
 
-# System packages useful for Odoo development/deployment
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    git \
-    less \
-    && rm -rf /var/lib/apt/lists/*
+# Install Python dependencies
+COPY requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt
 
-# Python dependencies required by the custom addons
-COPY --chown=odoo:odoo ./odoo/requirements.txt /tmp/requirements.txt
-RUN python3 -m pip install --no-cache-dir --break-system-packages -r /tmp/requirements.txt \
-    && rm /tmp/requirements.txt
+# Copy custom addons
+COPY addons/ /mnt/extra-addons/
 
-# Copy custom addons into the image
-COPY --chown=odoo:odoo ./odoo/custom-addons /mnt/extra-addons
+# Set ownership for odoo user
+RUN chown -R odoo:odoo /mnt/extra-addons
 
-# Odoo configuration
-COPY --chown=odoo:odoo ./odoo/odoo.conf /etc/odoo/odoo.conf
-
+# Switch to odoo user for runtime
 USER odoo
-CMD ["odoo", "-c", "/etc/odoo/odoo.conf"]
+
+# Default command (handled by docker-compose)
+CMD ["odoo"]
+
