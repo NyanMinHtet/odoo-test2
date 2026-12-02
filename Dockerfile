@@ -15,8 +15,4 @@ COPY custom-addons/ /mnt/extra-addons/
 RUN chown -R odoo:odoo /mnt/extra-addons
 
 # Switch to odoo user for runtime
-USER odoo
-
-# Default command (handled by docker-compose)
-CMD ["odoo"]
 
