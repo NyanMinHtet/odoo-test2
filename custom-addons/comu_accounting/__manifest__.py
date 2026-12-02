@@ -1,5 +1,4 @@
 {
-
     'name': 'Comu Accounting',
     'version': '19.0.1.0.0',
     'category': 'Accounting/Accounting',
